@@ -1,21 +1,42 @@
-const hero = document.querySelector('.hero');
-const flavorSwitch = hero.querySelector('.flavor-switch');
-const flavorButtons = [...flavorSwitch.querySelectorAll('[data-flavor-choice]')];
-const flavorStories = [...hero.querySelectorAll('.hero-story')];
+function getFlavorFromUrl() {
+  return /^\/acai\/?$/.test(window.location.pathname) ? 'acai' : 'esfiha';
+}
 
-for (const button of flavorButtons) {
-  button.addEventListener('click', () => {
-    const flavor = button.dataset.flavorChoice;
-    hero.dataset.flavor = flavor;
+const page = document.documentElement;
+page.dataset.flavor = getFlavorFromUrl();
 
-    for (const choice of flavorButtons) {
-      choice.setAttribute('aria-pressed', String(choice === button));
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.querySelector('.hero');
+  const flavorSwitch = hero.querySelector('.flavor-switch');
+  const flavorButtons = hero.querySelectorAll('[data-flavor-choice]');
+  const flavorStories = hero.querySelectorAll('.hero-story');
+
+  function showFlavor(flavor) {
+    page.dataset.flavor = flavor;
+
+    for (const button of flavorButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.flavorChoice === flavor));
     }
 
     for (const story of flavorStories) {
       story.setAttribute('aria-hidden', String(story.dataset.flavorPanel !== flavor));
     }
-  });
-}
+  }
 
-flavorSwitch.hidden = false;
+  for (const button of flavorButtons) {
+    button.addEventListener('click', () => {
+      const flavor = button.dataset.flavorChoice;
+      const path = `/${flavor}`;
+
+      if (window.location.pathname !== path) {
+        window.history.pushState(null, '', path);
+      }
+
+      showFlavor(flavor);
+    });
+  }
+
+  window.addEventListener('popstate', () => showFlavor(getFlavorFromUrl()));
+  showFlavor(getFlavorFromUrl());
+  flavorSwitch.hidden = false;
+});

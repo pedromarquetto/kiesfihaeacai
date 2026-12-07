@@ -141,7 +141,7 @@ img { display: block; max-width: 100%; }
   min-height: clamp(33rem, 46vw, 42rem);
   color: var(--cream);
 }
-.hero[data-flavor="acai"] {
+:root[data-flavor="acai"] .hero {
   --hero-copy: var(--purple);
   --hero-art: var(--wine);
   --hero-accent: var(--lavender);
@@ -175,7 +175,7 @@ img { display: block; max-width: 100%; }
   content: "";
   transition: transform var(--flavor-duration) cubic-bezier(.22, 1, .36, 1), background-color var(--flavor-duration) ease;
 }
-.hero[data-flavor="acai"] .flavor-switch::before { transform: translateX(100%); }
+:root[data-flavor="acai"] .hero .flavor-switch::before { transform: translateX(100%); }
 .flavor-switch button {
   min-width: 5.55rem;
   min-height: 2.75rem;
@@ -208,6 +208,7 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: center 58%;
 }
+.hero-image[data-flavor-panel="acai"] { object-position: center 46%; }
 .hero [data-flavor-panel] {
   opacity: 0;
   visibility: hidden;
@@ -215,8 +216,8 @@ img { display: block; max-width: 100%; }
   transition: opacity var(--flavor-duration) ease, transform var(--flavor-duration) cubic-bezier(.22, 1, .36, 1), visibility var(--flavor-duration);
 }
 .hero .hero-image { transform: scale(1.055); }
-.hero[data-flavor="esfiha"] [data-flavor-panel="esfiha"],
-.hero[data-flavor="acai"] [data-flavor-panel="acai"] {
+:root[data-flavor="esfiha"] .hero [data-flavor-panel="esfiha"],
+:root[data-flavor="acai"] .hero [data-flavor-panel="acai"] {
   z-index: 1;
   opacity: 1;
   visibility: visible;
@@ -225,8 +226,8 @@ img { display: block; max-width: 100%; }
 .hero .hero-story {
   transition: opacity var(--copy-out) ease, transform var(--copy-out) ease, visibility var(--copy-out);
 }
-.hero[data-flavor="esfiha"] .hero-story[data-flavor-panel="esfiha"],
-.hero[data-flavor="acai"] .hero-story[data-flavor-panel="acai"] {
+:root[data-flavor="esfiha"] .hero .hero-story[data-flavor-panel="esfiha"],
+:root[data-flavor="acai"] .hero .hero-story[data-flavor-panel="acai"] {
   transition: opacity var(--copy-in) ease var(--copy-out), transform var(--copy-in) ease var(--copy-out), visibility 0s;
 }
 .hero .button-gold {
