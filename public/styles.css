@@ -149,7 +149,6 @@ img { display: block; max-width: 100%; }
   --hero-copy: var(--purple);
   --hero-art: var(--wine);
   --hero-accent: var(--lavender);
-  min-height: 0;
 }
 .hero-copy {
   display: grid;
@@ -205,10 +204,6 @@ img { display: block; max-width: 100%; }
   background: var(--hero-art);
   transition: background-color var(--flavor-duration) ease;
 }
-:root[data-flavor="acai"] .hero-art {
-  min-height: 0;
-  aspect-ratio: 854 / 1280;
-}
 .hero-image {
   position: absolute;
   inset: 0;
@@ -217,7 +212,7 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: center 58%;
 }
-.hero-image[data-flavor-panel="acai"] { object-position: center; }
+.hero-image[data-flavor-panel="acai"] { object-position: center 46%; }
 .hero [data-flavor-panel] {
   opacity: 0;
   visibility: hidden;
@@ -317,12 +312,6 @@ h2 { margin: 0; font: 800 1rem/1 var(--display); }
   box-shadow: 0 .2rem .95rem #170c0b45;
 }
 .whatsapp-float:hover { background: #0b713f; }
-
-@media (width > 680px) {
-  :root[data-flavor="acai"] .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(22rem, 42vw, 32rem);
-  }
-}
 
 @media (max-width: 900px) {
   .container { width: calc(100% - 2.6rem); }
