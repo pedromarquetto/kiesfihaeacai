@@ -3,7 +3,14 @@ function getFlavorFromUrl() {
 }
 
 const page = document.documentElement;
-page.dataset.flavor = getFlavorFromUrl();
+const siteIcon = document.getElementById('site-icon');
+
+function applyFlavor(flavor) {
+  page.dataset.flavor = flavor;
+  siteIcon.setAttribute('href', flavor === 'acai' ? '/favicon-acai.ico' : '/favicon.ico');
+}
+
+applyFlavor(getFlavorFromUrl());
 
 document.addEventListener('DOMContentLoaded', () => {
   const hero = document.querySelector('.hero');
@@ -12,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const flavorStories = hero.querySelectorAll('.hero-story');
 
   function showFlavor(flavor) {
-    page.dataset.flavor = flavor;
+    applyFlavor(flavor);
 
     for (const button of flavorButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.flavorChoice === flavor));

@@ -22,6 +22,7 @@
   --red: #9e2430;
   --wine: #371018;
   --purple: #351650;
+  --brand-purple: #65288a;
   --lavender: #e8c8ff;
   --gold: #ffcb53;
   --header-height: 5rem;
@@ -103,8 +104,11 @@ img { display: block; max-width: 100%; }
   letter-spacing: -.045em;
   padding-bottom: .28rem;
   transform: rotate(-5deg);
+  transition: background-color .4s ease;
 }
 .brand-mark span { color: var(--gold); }
+:root[data-flavor="acai"] .brand-mark { background: var(--brand-purple); }
+:root[data-flavor="acai"] .brand-mark span { color: var(--lavender); }
 .brand-name { font: 800 1.17rem/.86 var(--display); letter-spacing: .04em; }
 .header-nav { display: flex; align-items: center; white-space: nowrap; }
 .header-nav a { font-weight: 700; }
@@ -208,7 +212,18 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: center 58%;
 }
-.hero-image[data-flavor-panel="acai"] { object-position: center 46%; }
+.hero-art::before {
+  position: absolute;
+  inset: -1.5rem;
+  background: linear-gradient(#1c102680, #1c102680),
+    url("/assets/hero-acai.webp") center / cover no-repeat;
+  filter: blur(1.5rem);
+  opacity: 0;
+  transition: opacity var(--flavor-duration) ease;
+  content: "";
+}
+:root[data-flavor="acai"] .hero-art::before { opacity: 1; }
+.hero-image[data-flavor-panel="acai"] { object-fit: contain; object-position: center; }
 .hero [data-flavor-panel] {
   opacity: 0;
   visibility: hidden;
@@ -327,6 +342,8 @@ h2 { margin: 0; font: 800 1rem/1 var(--display); }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-copy { padding: 2.2rem 1.125rem 1.75rem; }
   .hero-art { min-height: clamp(16rem, 87vw, 32rem); }
+  .hero-art::before { display: none; }
+  :root[data-flavor="acai"] .hero-art { min-height: 0; aspect-ratio: 854 / 1280; }
   .hero-image { object-position: center 34%; }
   .hero-heading { font-size: clamp(4.3rem, 16vw, 6.9rem); }
   .hero-label { margin-bottom: .85rem; }
@@ -349,5 +366,5 @@ h2 { margin: 0; font: 800 1rem/1 var(--display); }
     --copy-out: 0s;
     --copy-in: 0s;
   }
-  .button { transition: none; }
+  .button, .brand-mark { transition: none; }
 }
