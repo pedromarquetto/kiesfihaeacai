@@ -149,6 +149,7 @@ img { display: block; max-width: 100%; }
   --hero-copy: var(--purple);
   --hero-art: var(--wine);
   --hero-accent: var(--lavender);
+  min-height: 0;
 }
 .hero-copy {
   display: grid;
@@ -204,6 +205,10 @@ img { display: block; max-width: 100%; }
   background: var(--hero-art);
   transition: background-color var(--flavor-duration) ease;
 }
+:root[data-flavor="acai"] .hero-art {
+  min-height: 0;
+  aspect-ratio: 854 / 1280;
+}
 .hero-image {
   position: absolute;
   inset: 0;
@@ -212,18 +217,7 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: center 58%;
 }
-.hero-art::before {
-  position: absolute;
-  inset: -1.5rem;
-  background: linear-gradient(#1c102680, #1c102680),
-    url("/assets/hero-acai.webp") center / cover no-repeat;
-  filter: blur(1.5rem);
-  opacity: 0;
-  transition: opacity var(--flavor-duration) ease;
-  content: "";
-}
-:root[data-flavor="acai"] .hero-art::before { opacity: 1; }
-.hero-image[data-flavor-panel="acai"] { object-fit: contain; object-position: center; }
+.hero-image[data-flavor-panel="acai"] { object-position: center; }
 .hero [data-flavor-panel] {
   opacity: 0;
   visibility: hidden;
@@ -324,6 +318,12 @@ h2 { margin: 0; font: 800 1rem/1 var(--display); }
 }
 .whatsapp-float:hover { background: #0b713f; }
 
+@media (width > 680px) {
+  :root[data-flavor="acai"] .hero {
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 42vw, 32rem);
+  }
+}
+
 @media (max-width: 900px) {
   .container { width: calc(100% - 2.6rem); }
   .hero-copy { padding-inline: 1.3rem 1.25rem; }
@@ -342,8 +342,6 @@ h2 { margin: 0; font: 800 1rem/1 var(--display); }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-copy { padding: 2.2rem 1.125rem 1.75rem; }
   .hero-art { min-height: clamp(16rem, 87vw, 32rem); }
-  .hero-art::before { display: none; }
-  :root[data-flavor="acai"] .hero-art { min-height: 0; aspect-ratio: 854 / 1280; }
   .hero-image { object-position: center 34%; }
   .hero-heading { font-size: clamp(4.3rem, 16vw, 6.9rem); }
   .hero-label { margin-bottom: .85rem; }
