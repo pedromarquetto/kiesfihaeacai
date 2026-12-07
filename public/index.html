@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#301014">
+  <meta name="description" content="Esfihas salgadas e doces, açaí e combos em Venâncio Aires, RS. Conheça os sabores do Ki Esfiha & Açaí e peça por delivery ou para retirada.">
+  <title>Ki Esfiha &amp; Açaí | Venâncio Aires</title>
+  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Ki Esfiha e Açaí, início">
+        <span class="brand-mark" aria-hidden="true">Ki<span>.</span></span>
+        <span class="brand-name">ESFIHA<br>&amp; AÇAÍ</span>
+      </a>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#cardapio">Sabores</a>
+        <a href="#pedidos">Entrega e retirada</a>
+      </nav>
+      <a class="button button-red header-order" href="https://kiesfihaeacaidelivery.mandarpedido.com/home">Fazer pedido</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" data-flavor="esfiha" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-content">
+          <h1 class="sr-only" id="hero-title">Ki Esfiha &amp; Açaí</h1>
+          <p class="eyebrow hero-label"><span class="location-pin" aria-hidden="true"></span> Venâncio Aires · RS</p>
+          <div class="flavor-switch" role="group" aria-label="Escolher destaque" hidden>
+            <button type="button" data-flavor-choice="esfiha" aria-pressed="true" aria-controls="hero-flavors">Esfihas</button>
+            <button type="button" data-flavor-choice="acai" aria-pressed="false" aria-controls="hero-flavors">Açaí</button>
+          </div>
+          <div class="hero-flavors" id="hero-flavors">
+            <div class="hero-story" data-flavor-panel="esfiha">
+              <h2 class="hero-heading">Esfiha<br><em>quente.</em></h2>
+              <p class="hero-description">Esfihas salgadas e doces, com sabores pra pedir uma só ou escolher um combo pra dividir.</p>
+            </div>
+            <div class="hero-story" data-flavor-panel="acai" aria-hidden="true">
+              <h2 class="hero-heading">Açaí<br><em>gelado.</em></h2>
+              <p class="hero-description">Monte seu açaí no copo, de 200 a 700 ml, com os complementos que você escolher.</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-gold" href="https://kiesfihaeacaidelivery.mandarpedido.com/home">Fazer pedido</a>
+            <a class="button button-outline" href="#cardapio">Conhecer os sabores</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-image" data-flavor-panel="esfiha" src="assets/hero-esfihas.webp" alt="" fetchpriority="high" width="887" height="887">
+        <img class="hero-image" data-flavor-panel="acai" src="assets/hero-acai.webp" alt="" width="887" height="887">
+      </div>
+    </section>
+
+    <div class="service-band">
+      <div class="container service-items">
+        <span><span class="service-icon" aria-hidden="true">✦</span> Delivery em Venâncio Aires</span>
+        <span><span class="service-icon" aria-hidden="true">✦</span> Retirada no balcão</span>
+      </div>
+    </div>
+
+    <section id="cardapio" class="menu-section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-intro">
+          <div>
+            <p class="eyebrow">Sabores</p>
+            <h2 id="menu-title">O que vai ser hoje?</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar cardápio" hidden>
+            <button type="button" data-filter="destaques" aria-pressed="true">Destaques</button>
+            <button type="button" data-filter="salgadas" aria-pressed="false">Salgadas</button>
+            <button type="button" data-filter="doces" aria-pressed="false">Doces</button>
+            <button type="button" data-filter="acai" aria-pressed="false">Açaí</button>
+            <button type="button" data-filter="combos" aria-pressed="false">Combos</button>
+          </div>
+        </div>
+        <p class="sr-only" id="menu-status" role="status"></p>
+        <div class="menu-grid" id="menu-grid">
+          <article class="product" data-category="salgadas" data-featured>
+            <img class="product-image" src="assets/carne.webp" alt="" width="760" height="507" loading="lazy">
+            <div class="product-content">
+              <p class="product-type">Esfiha salgada</p>
+              <h3>Carne</h3>
+              <p class="product-description">Carne temperada com orégano.</p>
+            </div>
+          </article>
+          <article class="product" data-category="salgadas" data-featured>
+            <img class="product-image" src="assets/frango.webp" alt="" width="760" height="507" loading="lazy">
+            <div class="product-content">
+              <p class="product-type">Esfiha salgada</p>
+              <h3>Frango</h3>
+              <p class="product-description">Frango, queijo, Catupiry e orégano.</p>
+            </div>
+          </article>
+          <article class="product" data-category="doces" data-featured>
+            <img class="product-image" src="assets/ninho.webp" alt="" width="760" height="507" loading="lazy">
+            <div class="product-content">
+              <p class="product-type">Esfiha doce</p>
+              <h3>Ninho com Nutella</h3>
+              <p class="product-description">Muçarela, Nutella e leite em pó Ninho.</p>
+            </div>
+          </article>
+          <article class="product" data-category="acai" data-featured>
+            <img class="product-image" src="assets/acai.webp" alt="" width="760" height="507" loading="lazy">
+            <div class="product-content">
+              <p class="product-type">Açaí</p>
+              <h3>Açaí no copo</h3>
+              <p class="product-description">De 200 a 700 ml, com complementos à escolha.</p>
+            </div>
+          </article>
+          <article class="product product-compact" data-category="salgadas">
+            <div class="product-content">
+              <p class="product-type">Esfiha salgada</p>
+              <h3>Calabresa</h3>
+              <p class="product-description">Muçarela, calabresa em rodelas e orégano.</p>
+            </div>
+          </article>
+          <article class="product product-compact" data-category="doces">
+            <div class="product-content">
+              <p class="product-type">Esfiha doce</p>
+              <h3>Morango Preto</h3>
+              <p class="product-description">Morango, chocolate escuro e queijo.</p>
+            </div>
+          </article>
+          <article class="product product-compact" data-category="acai">
+            <div class="product-content">
+              <p class="product-type">Açaí · 300 ml</p>
+              <h3>Açaí Ostentação</h3>
+              <p class="product-description">Açaí com leite em pó, leite condensado e paçoca.</p>
+            </div>
+          </article>
+          <article class="product product-compact" data-category="combos">
+            <div class="product-content">
+              <p class="product-type">Combo</p>
+              <h3>6 mini esfihas doces</h3>
+              <p class="product-description">Ovomaltine, coco, morango com chocolate, abacaxi com canela, confete e Ninho com Nutella.</p>
+            </div>
+          </article>
+          <article class="product product-compact" data-category="combos">
+            <div class="product-content">
+              <p class="product-type">Combo</p>
+              <h3>2 esfihas de carne</h3>
+              <p class="product-description">Duas esfihas recheadas com carne e orégano.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedidos" class="order-section" aria-labelledby="order-title">
+      <div class="container order-inner">
+        <div>
+          <p class="eyebrow">Pedidos online</p>
+          <h2 id="order-title">Entrega ou retirada?</h2>
+          <p>No Mandar Pedido você confere o cardápio completo, escolhe seus itens e finaliza o pedido.</p>
+        </div>
+        <div class="order-actions">
+          <a class="button button-gold" href="https://kiesfihaeacaidelivery.mandarpedido.com/home">Fazer pedido</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#inicio" aria-label="Ki Esfiha e Açaí, voltar ao início">
+          <span class="brand-mark" aria-hidden="true">Ki<span>.</span></span>
+          <span class="brand-name">ESFIHA<br>&amp; AÇAÍ</span>
+        </a>
+        <p>Venâncio Aires · RS</p>
+      </div>
+      <nav class="footer-links" aria-label="Redes sociais e contato">
+        <a href="https://www.instagram.com/kiesfihava/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5551989089926" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </footer>
+  <a class="whatsapp-float"
+     href="https://wa.me/5551989089926"
+     target="_blank"
+     rel="noopener"
+     aria-label="Falar com o Ki Esfiha e Açaí pelo WhatsApp">
+    <img src="assets/whatsapp.png" width="28" height="28" alt="">
+  </a>
+</body>
+</html>
