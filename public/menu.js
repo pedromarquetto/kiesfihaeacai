@@ -1,49 +1,76 @@
-function getFlavorFromUrl() {
-  return /^\/acai\/?$/.test(window.location.pathname) ? 'acai' : 'esfiha';
-}
-
 const page = document.documentElement;
+const routes = JSON.parse(document.getElementById('page-routes').textContent);
 const siteIcon = document.getElementById('site-icon');
+const heroTitle = document.getElementById('hero-title');
+const esfihaDescription = document.getElementById('esfiha-description');
+const flavorLinks = document.querySelectorAll('[data-flavor-choice]');
+const flavorStories = document.querySelectorAll('.hero-story');
 
-function applyFlavor(flavor) {
+function showPage(path) {
+  const { flavor, title, heading, esfihaCopy } = routes[path] || routes['/'];
   page.dataset.flavor = flavor;
+  document.title = title;
+  heroTitle.textContent = heading;
+  esfihaDescription.textContent = esfihaCopy;
   siteIcon.setAttribute('href', flavor === 'acai' ? '/favicon-acai.ico' : '/favicon.ico');
+
+  for (const link of flavorLinks) {
+    link.setAttribute('aria-current', String(link.dataset.flavorChoice === flavor));
+  }
+  for (const story of flavorStories) {
+    story.setAttribute('aria-hidden', String(story.dataset.flavorPanel !== flavor));
+  }
 }
 
-applyFlavor(getFlavorFromUrl());
+function isPlainClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  const hero = document.querySelector('.hero');
-  const flavorSwitch = hero.querySelector('.flavor-switch');
-  const flavorButtons = hero.querySelectorAll('[data-flavor-choice]');
-  const flavorStories = hero.querySelectorAll('.hero-story');
+for (const link of flavorLinks) {
+  link.addEventListener('click', (event) => {
+    if (event.defaultPrevented || !isPlainClick(event)) return;
+    event.preventDefault();
+    const path = link.pathname;
+    if (location.pathname === path) return;
 
-  function showFlavor(flavor) {
-    applyFlavor(flavor);
+    showPage(path);
+    history.pushState(null, '', path + location.search);
+  });
+}
 
-    for (const button of flavorButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.flavorChoice === flavor));
-    }
+window.addEventListener('popstate', () => showPage(location.pathname));
 
-    for (const story of flavorStories) {
-      story.setAttribute('aria-hidden', String(story.dataset.flavorPanel !== flavor));
-    }
+function trackOutboundClick(event) {
+  const link = event.target.closest('a[data-ga-event]');
+  if (!link || event.defaultPrevented || typeof window.gtag !== 'function') return;
+
+  const { gaEvent, gaLocation } = link.dataset;
+  const data = {
+    send_to: 'G-34SPKTVNQ4',
+    button_location: gaLocation,
+    page_path: location.pathname,
+    flavor: page.dataset.flavor,
+  };
+
+  if (gaEvent === 'order_click' && isPlainClick(event)) {
+    event.preventDefault();
+    const timeout = 250;
+    let navigated = false;
+    const navigate = () => {
+      if (navigated) return;
+      navigated = true;
+      window.clearTimeout(timer);
+      window.location.assign(link.href);
+    };
+    const timer = window.setTimeout(navigate, timeout);
+    data.event_callback = navigate;
+    data.event_timeout = timeout;
   }
 
-  for (const button of flavorButtons) {
-    button.addEventListener('click', () => {
-      const flavor = button.dataset.flavorChoice;
-      const path = `/${flavor}`;
+  window.gtag('event', gaEvent, data);
+}
 
-      if (window.location.pathname !== path) {
-        window.history.pushState(null, '', path);
-      }
-
-      showFlavor(flavor);
-    });
-  }
-
-  window.addEventListener('popstate', () => showFlavor(getFlavorFromUrl()));
-  showFlavor(getFlavorFromUrl());
-  flavorSwitch.hidden = false;
+document.addEventListener('click', trackOutboundClick);
+document.addEventListener('auxclick', (event) => {
+  if (event.button === 1) trackOutboundClick(event);
 });

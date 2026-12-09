@@ -180,7 +180,9 @@ img { display: block; max-width: 100%; }
   transition: transform var(--flavor-duration) cubic-bezier(.22, 1, .36, 1), background-color var(--flavor-duration) ease;
 }
 :root[data-flavor="acai"] .hero .flavor-switch::before { transform: translateX(100%); }
-.flavor-switch button {
+.flavor-switch a {
+  display: grid;
+  place-items: center;
   min-width: 5.55rem;
   min-height: 2.75rem;
   padding: .35rem .75rem;
@@ -192,8 +194,8 @@ img { display: block; max-width: 100%; }
   font-weight: 800;
   cursor: pointer;
 }
-.flavor-switch button[aria-pressed="true"] { color: var(--ink); }
-.flavor-switch button[aria-pressed="false"]:hover { text-decoration: underline; text-underline-offset: .18rem; }
+.flavor-switch a[aria-current="true"] { color: var(--ink); }
+.flavor-switch a[aria-current="false"]:hover { text-decoration: underline; text-underline-offset: .18rem; }
 .hero :focus-visible { outline-color: var(--cream); }
 .hero-flavors { display: grid; }
 .hero-story { grid-area: 1 / 1; }

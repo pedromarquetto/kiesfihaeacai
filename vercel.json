@@ -1,15 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "public",
-  "rewrites": [
-    {
-      "source": "/acai",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/esfiha",
-      "destination": "/index.html"
-    }
-  ]
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false
 }
